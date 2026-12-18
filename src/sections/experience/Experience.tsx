@@ -7,7 +7,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section experience-section">
       <motion.div className="section-heading" initial={reduced ? undefined : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-        <span className="section-index">03</span>
+        <span className="section-index">02</span>
         <div><p className="section-kicker">EXPERIENCE / JOURNEY</p><h2>Where I&apos;ve applied my craft.</h2></div>
       </motion.div>
       <div className="timeline">

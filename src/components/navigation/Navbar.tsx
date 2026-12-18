@@ -6,8 +6,8 @@ import { portfolio } from '../../data/portfolio'
 const links = [
   ['Home', 'home'],
   ['About', 'about'],
-  ['Projects', 'projects'],
   ['Experience', 'experience'],
+  ['Projects', 'projects'],
   ['Skills', 'skills'],
   ['Achievements', 'achievements'],
   ['Contact', 'contact'],
@@ -20,20 +20,34 @@ export default function Navbar() {
   const [active, setActive] = useState('home')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)
-        if (visible) setActive(visible.target.id)
-      },
-      { rootMargin: '-35% 0px -55%', threshold: 0.1 },
-    )
-    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section))
+    let frame = 0
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 24)
+
+      const markerY = window.innerHeight * 0.35
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
+      const current = sections.find((section) => {
+        const bounds = section.getBoundingClientRect()
+        return bounds.top <= markerY && bounds.bottom > markerY
+      })
+      const lastPassed = sections.filter((section) => section.getBoundingClientRect().top <= markerY).pop()
+      setActive(current?.id ?? lastPassed?.id ?? 'home')
+    }
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        updateScrollState()
+      })
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
+    window.addEventListener('resize', onScroll)
+    updateScrollState()
     return () => {
       window.removeEventListener('scroll', onScroll)
-      observer.disconnect()
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
@@ -50,7 +64,7 @@ export default function Navbar() {
       </button>
       <nav className="desktop-nav" aria-label="Primary navigation">
         {links.map(([label, id]) => (
-          <button key={id} type="button" className={active === id ? 'active' : ''} onClick={() => navigate(id)}>
+          <button key={id} type="button" className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined} onClick={() => navigate(id)}>
             {label}
           </button>
         ))}
