@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import type { Project } from '../data/projects'
 
 function ProjectVisual({ type }: { type: Project['visual'] }) {
@@ -43,16 +43,40 @@ export default function ProjectCard({ project, onOpen }: { project: Project; onO
       whileHover={{ y: reduced ? 0 : -5 }}
       transition={{ duration: 0.25 }}
     >
-      <button className="project-card-main" type="button" onClick={() => onOpen(project)} aria-label={`View details for ${project.name}`}>
+      <div className="project-card-main" onClick={() => onOpen(project)}>
         <ProjectVisual type={project.visual} />
         <div className="project-card-body">
           <p className="project-category">{project.category}</p>
           <h3>{project.name}</h3>
           <p className="project-description">{project.description}</p>
           <div className="tag-list">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
-          <span className="project-link">View Details <ArrowUpRight size={16} /></span>
+          <div className="project-card-actions">
+            <button
+              className="project-link project-link--button"
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                onOpen(project)
+              }}
+              aria-label={`View details for ${project.name}`}
+            >
+              View Details <ArrowUpRight size={16} />
+            </button>
+            {project.github && (
+              <a
+                className="project-github-link"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                aria-label={`Open ${project.name} GitHub repository`}
+              >
+                <ExternalLink size={14} aria-hidden="true" /> GitHub
+              </a>
+            )}
+          </div>
         </div>
-      </button>
+      </div>
     </motion.article>
   )
 }

@@ -197,6 +197,7 @@ export const projects: Project[] = [
       { name: 'SHA-256 grouping', reason: 'Identify exact duplicate images during dataset auditing.' },
       { name: 'Group-disjoint evaluation', reason: 'Reduce leakage by keeping grouped data out of both training and validation.' },
     ],
+    github: 'https://github.com/CoolMoon003/PlantHealthWebsite',
   },
   {
     id: 'attention-detection',
@@ -222,6 +223,7 @@ export const projects: Project[] = [
       { name: 'OpenCV', reason: 'Handles webcam input and frame processing.' },
       { name: 'Excel export', reason: 'Stores reviewable session-level information.' },
     ],
+    github: 'https://github.com/CoolMoon003/Student-Attention-Detection',
   },
   {
     id: 'rag-assistant',
