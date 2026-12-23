@@ -12,7 +12,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section projects-section">
       <motion.div className="section-heading" initial={reduced ? undefined : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-        <span className="section-index">03</span>
+        <span className="section-index">04</span>
         <div><p className="section-kicker">SELECTED WORK / 2024—2026</p><h2>Systems, built with intent.</h2></div>
       </motion.div>
       <div className="projects-grid">

@@ -27,7 +27,7 @@ export default function Contact() {
     <section id="contact" className="section contact-section">
       <div className="contact-glow" />
       <motion.div className="contact-heading" initial={reduced ? undefined : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-        <p className="section-kicker">{portfolio.name} / {portfolio.role}</p>
+        <p className="section-kicker section-kicker--numbered"><span className="section-index section-index--inline">08</span> {portfolio.name} / {portfolio.role}</p>
         <h2>Let&apos;s start a <em>conversation.</em></h2>
       </motion.div>
       <div className="contact-grid">

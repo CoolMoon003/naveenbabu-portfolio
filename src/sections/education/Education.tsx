@@ -15,7 +15,7 @@ export default function Education() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: reduced ? 0 : 0.4 }}
       >
-        <span className="section-index">EDU</span>
+        <span className="section-index">03</span>
         <div>
           <p className="section-kicker">EDUCATION / ACADEMICS</p>
           <h2>Academic foundation.</h2>

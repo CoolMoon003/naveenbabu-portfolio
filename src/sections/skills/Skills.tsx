@@ -19,7 +19,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section skills-section">
       <motion.div className="section-heading" initial={reduced ? undefined : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-        <span className="section-index">04</span>
+        <span className="section-index">05</span>
         <div><p className="section-kicker">{portfolio.role} / {portfolio.positioning}</p><h2>Full-stack systems, built end to end.</h2></div>
       </motion.div>
       <div className="skills-layout">

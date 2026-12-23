@@ -15,7 +15,7 @@ export default function Resume() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: reduced ? 0 : 0.4 }}
         >
-          <p className="section-kicker">PROFESSIONAL PROFILE / RESUME</p>
+          <p className="section-kicker section-kicker--numbered"><span className="section-index section-index--inline">07</span> PROFESSIONAL PROFILE / RESUME</p>
           <h2>Let&apos;s build something meaningful.</h2>
           <p className="resume-description">
             I bring together backend engineering, applied AI and Generative AI to build practical, full-stack software.

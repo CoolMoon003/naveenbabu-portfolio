@@ -54,7 +54,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="section achievements-section">
       <motion.div className="section-heading" initial={reduced ? undefined : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-        <span className="section-index">05</span>
+        <span className="section-index">06</span>
         <div>
           <p className="section-kicker">PROFESSIONAL PROFILE / SUPPORTING CREDENTIALS</p>
           <h2>Achievements &amp; credentials.</h2>
