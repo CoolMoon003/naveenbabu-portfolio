@@ -28,4 +28,12 @@ export const portfolio = {
     location: 'Bengaluru',
     period: '18 May 2026 – 18 June 2026',
   },
+  educationDetails: {
+    degree: 'Integrated M.Tech in Software Engineering',
+    institution: 'Vellore Institute of Technology (VIT)',
+    location: 'Vellore, Tamil Nadu, India',
+    period: '2023–2028',
+    status: 'Currently pursuing',
+    logo: '/images/logos/vit-logo.png',
+  },
 }

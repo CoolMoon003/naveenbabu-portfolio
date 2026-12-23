@@ -3,6 +3,7 @@ import ScrollProgress from './components/ScrollProgress'
 import Hero from './sections/hero/Hero'
 import About from './sections/about/About'
 import Experience from './sections/experience/Experience'
+import Education from './sections/education/Education'
 import Projects from './sections/projects/Projects'
 import Skills from './sections/skills/Skills'
 import Achievements from './sections/achievements/Achievements'
@@ -20,6 +21,7 @@ function App() {
         <Hero />
         <About />
         <Experience />
+        <Education />
         <Projects />
         <Skills />
         <Achievements />
